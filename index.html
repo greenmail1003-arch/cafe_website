@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>綠意咖啡 · Verdure Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9e7e;
+    --sage-light: #a8c5ac;
+    --sage-dark: #4a6e4e;
+    --cream: #f7f3ed;
+    --warm-white: #fefcf8;
+    --brown: #6b4c35;
+    --brown-light: #c4a882;
+    --text: #2d2d2d;
+    --text-muted: #7a7a7a;
+    --border: #e0d8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(254,252,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--sage-dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--brown); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.88rem; letter-spacing: 0.06em;
+    font-family: 'Lato', sans-serif; font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--sage);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-order-btn {
+    background: var(--sage); color: #fff;
+    border: none; padding: 0.5rem 1.4rem;
+    border-radius: 30px; font-family: 'Lato', sans-serif;
+    font-size: 0.85rem; cursor: pointer; letter-spacing: 0.06em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-order-btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--sage-dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    background: var(--cream);
+  }
+
+  .hero-bg-leaves {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(122,158,126,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(168,197,172,0.15) 0%, transparent 60%);
+  }
+
+  .leaf-deco {
+    position: absolute; opacity: 0.08; pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 5% 80px;
+    max-width: 680px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Lato', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.18em; color: var(--sage);
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--sage);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1.15; font-weight: 600;
+    color: var(--sage-dark);
+    margin-bottom: 0.3em;
+  }
+  .hero-title em { font-style: italic; color: var(--brown); }
+
+  .hero-subtitle {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.8; margin: 1.5rem 0 2.5rem;
+    font-weight: 300; max-width: 480px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--sage-dark); color: #fff;
+    padding: 0.85rem 2.2rem; border-radius: 40px;
+    text-decoration: none; font-family: 'Lato', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.08em;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba(74,110,78,0.3);
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(74,110,78,0.35); }
+
+  .btn-outline {
+    border: 1.5px solid var(--brown-light); color: var(--brown);
+    padding: 0.85rem 2.2rem; border-radius: 40px;
+    text-decoration: none; font-family: 'Lato', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--brown); color: #fff; border-color: var(--brown); }
+
+  .hero-image-block {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 50%; overflow: hidden;
+  }
+
+  .hero-circle {
+    position: absolute; right: 8%; top: 50%;
+    transform: translateY(-50%);
+    width: min(420px, 38vw); height: min(420px, 38vw);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--sage) 50%, var(--sage-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 20px 60px rgba(74,110,78,0.25);
+    animation: floatBob 5s ease-in-out infinite;
+  }
+
+  .hero-float-card {
+    position: absolute; background: white;
+    border-radius: 16px; padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    animation: floatBob 4s ease-in-out infinite reverse;
+  }
+  .hero-float-card.card1 { right: 2%; top: 28%; font-family: 'Lato', sans-serif; font-size: 0.82rem; color: var(--text-muted); }
+  .hero-float-card.card2 { right: 42%; bottom: 22%; }
+  .card1-title { font-weight: 700; color: var(--text); font-size: 0.9rem; margin-bottom: 2px; }
+  .card2-stars { color: #f4b740; font-size: 0.8rem; }
+  .card2-text { font-family: 'Lato', sans-serif; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 5%; }
+
+  .section-tag {
+    font-family: 'Lato', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before, .section-tag::after {
+    content: ''; flex: none; width: 24px; height: 1px; background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--sage-dark); line-height: 1.25;
+  }
+  .section-title em { font-style: italic; color: var(--brown); }
+
+  .section-desc {
+    color: var(--text-muted); font-size: 0.95rem;
+    line-height: 1.9; font-weight: 300; max-width: 520px;
+    margin-top: 1rem;
+  }
+
+  /* ── MENU ── */
+  #menu { background: var(--warm-white); }
+
+  .menu-header { text-align: center; margin-bottom: 3.5rem; }
+  .menu-header .section-tag { justify-content: center; }
+  .menu-header .section-desc { margin: 1rem auto 0; }
+
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0.5rem;
+    flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.5rem; border-radius: 30px;
+    border: 1.5px solid var(--border);
+    background: transparent; cursor: pointer;
+    font-family: 'Noto Serif TC', serif; font-size: 0.88rem;
+    color: var(--text-muted); transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--sage-dark); color: white;
+    border-color: var(--sage-dark);
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .menu-card {
+    background: white; border-radius: 20px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.09); }
+
+  .menu-card-img {
+    height: 180px; display: flex; align-items: center;
+    justify-content: center; font-size: 4rem;
+    background: linear-gradient(135deg, var(--cream) 0%, rgba(168,197,172,0.2) 100%);
+  }
+
+  .menu-card-body { padding: 1.2rem 1.4rem 1.4rem; }
+  .menu-card-name { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .menu-card-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+  .menu-card-price { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown); font-weight: 600; }
+  .menu-card-tag { font-size: 0.72rem; background: rgba(122,158,126,0.15); color: var(--sage-dark); padding: 0.2rem 0.7rem; border-radius: 20px; font-family: 'Lato', sans-serif; }
+
+  /* ── ORDER ── */
+  #order {
+    background: linear-gradient(160deg, var(--sage-dark) 0%, #3d5e41 100%);
+    color: white; position: relative; overflow: hidden;
+  }
+  #order::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(ellipse 80% 80% at 100% 0%, rgba(255,255,255,0.05) 0%, transparent 60%);
+  }
+
+  .order-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .order-info .section-tag { color: var(--sage-light); }
+  .order-info .section-tag::before, .order-info .section-tag::after { background: var(--sage-light); }
+  .order-info .section-title { color: white; }
+  .order-info .section-desc { color: rgba(255,255,255,0.7); max-width: 420px; }
+
+  .order-features { margin: 2rem 0; display: flex; flex-direction: column; gap: 1rem; }
+  .order-feat {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.9rem; color: rgba(255,255,255,0.85);
+    font-family: 'Lato', sans-serif;
+  }
+  .order-feat-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,0.12); display: flex;
+    align-items: center; justify-content: center; font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .order-form-card {
+    background: white; border-radius: 24px;
+    padding: 2.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .order-form-title { font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 1.5rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block; font-family: 'Lato', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.08em;
+    color: var(--text-muted); margin-bottom: 0.4rem;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: 'Noto Serif TC', serif; font-size: 0.9rem;
+    color: var(--text); background: var(--warm-white);
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none; border-color: var(--sage);
+  }
+  .form-textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-submit {
+    width: 100%; padding: 0.9rem;
+    background: var(--sage-dark); color: white;
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: 'Noto Serif TC', serif; font-size: 0.95rem;
+    letter-spacing: 0.05em; transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--sage); transform: translateY(-1px); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+
+  .about-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+  .about-main-circle {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: linear-gradient(145deg, var(--sage-light) 0%, var(--sage) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7rem;
+    box-shadow: 0 20px 60px rgba(122,158,126,0.35);
+  }
+  .about-badge {
+    position: absolute; bottom: 20px; right: 0;
+    background: white; border-radius: 16px;
+    padding: 1rem 1.4rem; text-align: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--sage-dark); font-weight: 600; line-height: 1; }
+  .about-badge-text { font-size: 0.78rem; color: var(--text-muted); font-family: 'Lato', sans-serif; margin-top: 4px; }
+
+  .about-values { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .value-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .value-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .value-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .value-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; font-family: 'Lato', sans-serif; }
+
+  /* ── STORES ── */
+  #stores { background: var(--warm-white); }
+
+  .stores-header { text-align: center; margin-bottom: 3.5rem; }
+  .stores-header .section-tag { justify-content: center; }
+
+  .stores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+
+  .store-card {
+    background: white; border-radius: 20px;
+    border: 1px solid var(--border); padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .store-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+  .store-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .store-name { font-size: 1.15rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 0.3rem; }
+  .store-area { font-size: 0.8rem; color: var(--sage); font-family: 'Lato', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+
+  .store-info { display: flex; flex-direction: column; gap: 0.5rem; }
+  .store-info-row { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: var(--text-muted); font-family: 'Lato', sans-serif; }
+  .store-info-row span:first-child { flex-shrink: 0; }
+
+  .store-map-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 1.2rem; padding: 0.5rem 1.2rem;
+    border: 1.5px solid var(--sage-light); border-radius: 30px;
+    color: var(--sage-dark); font-family: 'Lato', sans-serif;
+    font-size: 0.82rem; cursor: pointer; background: transparent;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .store-map-btn:hover { background: var(--sage-dark); color: white; border-color: var(--sage-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--sage-dark); color: rgba(255,255,255,0.85);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: white; margin-bottom: 0.8rem;
+  }
+  .footer-brand-name em { font-style: italic; color: var(--sage-light); }
+  .footer-desc { font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.6); font-weight: 300; }
+  .footer-col-title { font-family: 'Lato', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage-light); margin-bottom: 1.2rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; font-family: 'Lato', sans-serif; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.45); font-family: 'Lato', sans-serif; }
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-socials a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+  .footer-socials a:hover { background: var(--sage); border-color: var(--sage); color: white; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--sage-dark); color: white;
+    padding: 1rem 1.6rem; border-radius: 14px;
+    font-family: 'Lato', sans-serif; font-size: 0.9rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transform: translateY(120px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(-50%); }
+    50%       { transform: translateY(calc(-50% - 12px)); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-order-btn { display: none; }
+    .hamburger { display: flex; }
+    .hero-image-block { display: none; }
+    .hero-content { max-width: 100%; }
+    .order-inner, .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-values { grid-template-columns: 1fr; }
+  }
+
+  /* mobile nav overlay */
+  .mobile-nav {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--warm-white);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2rem;
+    transform: translateX(100%); transition: transform 0.35s ease;
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-size: 1.5rem; text-decoration: none; color: var(--sage-dark);
+    font-family: 'Playfair Display', serif;
+  }
+  .mobile-nav-close {
+    position: absolute; top: 1.2rem; right: 5%;
+    background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">綠意 <span>Verdure</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">菜單</a></li>
+    <li><a href="#order">訂購</a></li>
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#stores">門市</a></li>
+  </ul>
+  <button class="nav-order-btn" onclick="scrollTo('#order')">立即訂購</button>
+  <div class="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#menu" onclick="closeMobileNav()">菜單</a>
+  <a href="#order" onclick="closeMobileNav()">訂購</a>
+  <a href="#about" onclick="closeMobileNav()">關於我們</a>
+  <a href="#stores" onclick="closeMobileNav()">門市</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-leaves"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Since 2018 · 嘉義</div>
+    <h1 class="hero-title">每一杯<br><em>超好喝的!!!</em><br>純粹滋味</h1>
+    <p class="hero-subtitle">以嚴選有機豆源、手工慢沖的工藝，帶來與大自然相遇的咖啡體驗。讓每個清晨都從一杯好咖啡開始。</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">探索菜單</a>
+      <a href="#order" class="btn-outline">線上訂購</a>
+    </div>
+  </div>
+
+  <div class="hero-image-block">
+    <div class="hero-circle">☕</div>
+    <div class="hero-float-card card1">
+      <div class="card1-title">今日精選</div>
+      衣索比亞耶加雪夫
+    </div>
+    <div class="hero-float-card card2">
+      <div class="card2-stars">★★★★★</div>
+      <div class="card2-text">4.9 顧客評分</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">精心設計的<em>每日菜單</em></h2>
+    <p class="section-desc">從單品手沖到創意特調，所有飲品均使用有機原料，為您帶來最純粹的風味。</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="filterMenu('all', this)">全部</button>
+    <button class="tab-btn" onclick="filterMenu('coffee', this)">咖啡</button>
+    <button class="tab-btn" onclick="filterMenu('tea', this)">茶飲</button>
+    <button class="tab-btn" onclick="filterMenu('specialty', this)">特調</button>
+    <button class="tab-btn" onclick="filterMenu('food', this)">輕食</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- JS rendered -->
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-inner">
+    <div class="order-info reveal">
+      <div class="section-tag">Online Order</div>
+      <h2 class="section-title">線上<em>預訂</em><br>免等候取餐</h2>
+      <p class="section-desc">提前訂購，指定時間取餐，讓您的每個忙碌早晨都從容優雅。</p>
+      <div class="order-features">
+        <div class="order-feat"><div class="order-feat-icon">⚡</div>15分鐘即可完成製作</div>
+        <div class="order-feat"><div class="order-feat-icon">🌿</div>100% 有機食材來源</div>
+        <div class="order-feat"><div class="order-feat-icon">♻️</div>可重複使用環保容器</div>
+      </div>
+    </div>
+
+    <div class="order-form-card reveal">
+      <div class="order-form-title">📋 填寫訂購資訊</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">姓名</label>
+          <input class="form-input" type="text" placeholder="您的姓名">
+        </div>
+        <div class="form-group">
+          <label class="form-label">電話</label>
+          <input class="form-input" type="tel" placeholder="0912-345-678">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">選擇門市</label>
+        <select class="form-select">
+          <option>文化路門市</option>
+          <option>中正路門市</option>
+          <option>新民路門市</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">取餐時間</label>
+          <input class="form-input" type="time" value="09:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">取餐日期</label>
+          <input class="form-input" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">訂單備註</label>
+        <textarea class="form-textarea" placeholder="例：少冰少糖、過敏原提醒…"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">確認訂購 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-main-circle">🌱</div>
+      <div class="about-badge">
+        <div class="about-badge-num">6+</div>
+        <div class="about-badge-text">年精心耕耘</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">用咖啡訴說<br><em>大地的故事</em></h2>
+      <p class="section-desc">綠意咖啡創立於 2018 年，我們相信一杯好咖啡不只是飲料，更是人與自然之間的深刻連結。從產地到杯中，我們嚴格把關每一個環節，讓大地的原味完整保留。</p>
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon">🌱</div>
+          <div><div class="value-title">有機溯源</div><div class="value-desc">與認證有機農場直接合作</div></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✋</div>
+          <div><div class="value-title">職人手沖</div><div class="value-desc">SCA 認證咖啡師精心沖製</div></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">♻️</div>
+          <div><div class="value-title">環境友善</div><div class="value-desc">可降解包材，減少碳排放</div></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <div><div class="value-title">公平貿易</div><div class="value-desc">保障農民合理收入與福祉</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORES -->
+<section id="stores">
+  <div class="stores-header reveal">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">尋找離您最近的<em>門市</em></h2>
+  </div>
+
+  <div class="stores-grid">
+    <div class="store-card reveal">
+      <div class="store-icon">🏡</div>
+      <div class="store-name">文化路旗艦店</div>
+      <div class="store-area">嘉義市東區</div>
+      <div class="store-info">
+        <div class="store-info-row"><span>📍</span><span>嘉義市東區文化路 120 號</span></div>
+        <div class="store-info-row"><span>🕐</span><span>週一至週五 07:30 – 21:00<br>週六日 08:00 – 22:00</span></div>
+        <div class="store-info-row"><span>📞</span><span>05-225-8899</span></div>
+      </div>
+      <a href="#" class="store-map-btn">📍 查看地圖</a>
+    </div>
+
+    <div class="store-card reveal">
+      <div class="store-icon">🌿</div>
+      <div class="store-name">中正路概念店</div>
+      <div class="store-area">嘉義市西區</div>
+      <div class="store-info">
+        <div class="store-info-row"><span>📍</span><span>嘉義市西區中正路 88 號</span></div>
+        <div class="store-info-row"><span>🕐</span><span>週一至週五 08:00 – 20:00<br>週六日 08:30 – 21:30</span></div>
+        <div class="store-info-row"><span>📞</span><span>05-232-1188</span></div>
+      </div>
+      <a href="#" class="store-map-btn">📍 查看地圖</a>
+    </div>
+
+    <div class="store-card reveal">
+      <div class="store-icon">☕</div>
+      <div class="store-name">新民路咖啡館</div>
+      <div class="store-area">嘉義市北區</div>
+      <div class="store-info">
+        <div class="store-info-row"><span>📍</span><span>嘉義市北區新民路 56 號</span></div>
+        <div class="store-info-row"><span>🕐</span><span>週二至週日 09:00 – 19:30<br>週一公休</span></div>
+        <div class="store-info-row"><span>📞</span><span>05-278-4455</span></div>
+      </div>
+      <a href="#" class="store-map-btn">📍 查看地圖</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">綠意 <em>Verdure</em></div>
+      <p class="footer-desc">以自然為師，以手藝為禮，<br>讓每杯咖啡成為您最美好的日常儀式。</p>
+    </div>
+    <div>
+      <div class="footer-col-title">快速導覽</div>
+      <ul class="footer-links">
+        <li><a href="#menu">菜單</a></li>
+        <li><a href="#order">線上訂購</a></li>
+        <li><a href="#about">關於我們</a></li>
+        <li><a href="#stores">門市資訊</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">聯絡我們</div>
+      <ul class="footer-links">
+        <li><a href="#">service@verdure.tw</a></li>
+        <li><a href="#">05-225-8899</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 綠意咖啡 Verdure Café. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#">IG</a>
+      <a href="#">FB</a>
+      <a href="#">線</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Menu Data
+  const menuItems = [
+    { cat: 'coffee', emoji: '☕', name: '招牌手沖', en: 'Signature Pour-over', desc: '衣索比亞耶加雪夫，花香果酸，清雅不膩', price: 'NT$160', tag: '人氣' },
+    { cat: 'coffee', emoji: '🍵', name: '燕麥拿鐵', en: 'Oat Milk Latte', desc: '嚴選有機燕麥奶，絲滑順口零負擔', price: 'NT$150', tag: '熱賣' },
+    { cat: 'coffee', emoji: '🧊', name: '冰滴咖啡', en: 'Cold Drip Coffee', desc: '12小時緩慢萃取，醇厚低苦回甘', price: 'NT$180', tag: '限量' },
+    { cat: 'tea',    emoji: '🍃', name: '玉露抹茶', en: 'Gyokuro Matcha', desc: '日本一番摘有機抹茶，清甜鮮爽', price: 'NT$145', tag: '有機' },
+    { cat: 'tea',    emoji: '🌸', name: '玫瑰烏龍', en: 'Rose Oolong', desc: '台灣高山烏龍搭配有機玫瑰花瓣', price: 'NT$135', tag: '新品' },
+    { cat: 'specialty', emoji: '🥛', name: '黑糖薑奶', en: 'Brown Sugar Ginger Milk', desc: '手工熬製黑糖，嫩薑暖身溫潤', price: 'NT$140', tag: '暖冬' },
+    { cat: 'specialty', emoji: '🍋', name: '檸檬氣泡咖啡', en: 'Lemon Sparkling Coffee', desc: '義式濃縮配鮮榨檸檬氣泡，清爽提神', price: 'NT$170', tag: '獨家' },
+    { cat: 'food',   emoji: '🥐', name: '酪梨厚吐司', en: 'Avocado Toast', desc: '現切酪梨、水波蛋、有機全麥麵包', price: 'NT$190', tag: '早午餐' },
+    { cat: 'food',   emoji: '🧁', name: '季節磅蛋糕', en: 'Seasonal Pound Cake', desc: '每日現烤，跟隨季節更換口味', price: 'NT$95', tag: '每日限量' },
+  ];
+
+  let currentCat = 'all';
+
+  function renderMenu(cat) {
+    const grid = document.getElementById('menuGrid');
+    const items = cat === 'all' ? menuItems : menuItems.filter(i => i.cat === cat);
+    grid.innerHTML = items.map(item => `
+      <div class="menu-card" onclick="addToCart('${item.name}', '${item.price}')">
+        <div class="menu-card-img">${item.emoji}</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-desc">${item.desc}</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">${item.price}</div>
+            <div class="menu-card-tag">${item.tag}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  function addToCart(name, price) {
+    showToast(`✅ 已加入：${name} ${price}`);
+  }
+
+  function submitOrder() {
+    showToast('🎉 訂單已送出！我們將盡快為您準備');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function scrollTo(sel) {
+    document.querySelector(sel).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Set default date to today
+  document.querySelector('input[type="date"]').valueAsDate = new Date();
+
+  // Init menu
+  renderMenu('all');
+</script>
+</body>
+</html>
